@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bot Wuduk Pintar</title>
+<style>
+body { font-family: Arial; background: #ece5dd; }
+.chatbox { width: 320px; margin: 50px auto; background: white; padding: 10px; border-radius: 10px; }
+.messages { height: 350px; overflow-y: auto; }
+.user { text-align: right; color: blue; margin: 5px; }
+.bot { text-align: left; color: green; margin: 5px; }
+input { width: 70%; }
+button { width: 25%; }
+</style>
+</head>
+
+<body>
+
+<div class="chatbox">
+<h3>🤖 Bot Wuduk Pintar</h3>
+<div id="chat" class="messages"></div>
+<input id="input" placeholder="Tanya tentang wuduk...">
+<button onclick="hantar()">Hantar</button>
+</div>
+
+<script>
+function hantar() {
+    let input = document.getElementById("input").value.toLowerCase();
+    let chat = document.getElementById("chat");
+
+    chat.innerHTML += "<div class='user'>Anda: " + input + "</div>";
+
+    let reply = "";
+
+    if (input.includes("apa") && input.includes("wuduk")) {
+        reply = "😊 Wuduk ialah cara bersuci menggunakan air sebelum solat.\n📖 Hadis: 'Allah tidak menerima solat tanpa bersuci' (Riwayat Muslim).";
+    }
+
+    else if (input.includes("rukun")) {
+        reply = "Rukun wuduk ada 6: Niat, basuh muka, basuh tangan, sapu kepala, basuh kaki, tertib.";
+    }
+
+    else if (input.includes("anggota")) {
+        reply = "Anggota wuduk: muka, tangan hingga siku, kepala, dan kaki hingga buku lali.";
+    }
+
+    else if (input.includes("batal")) {
+        reply = "Perkara membatalkan wuduk: keluar sesuatu dari qubul/dubur, tidur nyenyak, hilang akal.\n📖 Hadis: 'Tidak diterima solat tanpa wuduk' (Riwayat Muslim).";
+    }
+
+    else if (input.includes("hukum")) {
+        reply = "Hukum berwuduk sebelum solat adalah WAJIB.";
+    }
+
+    else if (input.includes("makruh")) {
+        reply = "Perkara makruh: membazir air, bercakap tanpa keperluan, tidak menghadap kiblat.";
+    }
+
+    else if (input.includes("turutan") || input.includes("tertib")) {
+        reply = "❌ Tidak sah jika tidak ikut turutan (tertib).\n📖 Dalil: Surah Al-Ma'idah ayat 6.";
+    }
+
+    else if (input.includes("tiada air") || input.includes("ganti")) {
+        reply = "Jika tiada air, boleh bertayammum.\n📖 Dalil: Surah An-Nisa ayat 43.";
+    }
+
+    else if (input.includes("setiap kali")) {
+        reply = "Tidak wajib ambil wuduk setiap kali waktu solat jika wuduk masih sah.";
+    }
+
+    else if (input.includes("cakap") || input.includes("percakapan")) {
+        reply = "Bercakap tidak membatalkan wuduk, tetapi sebaiknya elakkan perkara sia-sia.";
+    }
+
+    else {
+        reply = "Maaf 😊 Saya kurang faham. Cuba tanya tentang wuduk.";
+    }
+
+    chat.innerHTML += "<div class='bot'>Bot: " + reply + "</div>";
+    document.getElementById("input").value = "";
+}
+</script>
+
+</body>
+</html>
